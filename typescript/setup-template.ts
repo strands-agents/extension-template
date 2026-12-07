@@ -436,7 +436,7 @@ function stripMonorepoFromReadme(): void {
       }
       continue
     }
-    if (line.includes('This is the TypeScript half of the')) continue
+    if (line.includes('This is the TypeScript part of the')) continue
     if (line.includes('Apache 2.0 — see [LICENSE](../LICENSE)')) {
       out.push('Apache 2.0 — see [LICENSE](LICENSE) for details.')
       continue
@@ -569,13 +569,19 @@ function hoistToRoot(): void {
 
 async function dropMonorepoSibling(prompter: Prompter): Promise<boolean> {
   console.log()
-  const dropSibling = await prompter.ask('Drop the Python half and hoist this package to the repo root? (y/n)', 'y')
+  const dropSibling = await prompter.ask(
+    'Drop the Python and Rust templates and hoist this package to the repo root? (y/n)',
+    'y'
+  )
   if (dropSibling.toLowerCase() !== 'y') return false
 
   const siblingTargets = [
     '../python',
     '../.github/workflows/ci-python.yml',
     '../.github/workflows/publish-python.yml',
+    '../rust',
+    '../.github/workflows/ci-rust.yml',
+    '../.github/workflows/publish-rust.yml',
     '../README.md',
   ]
   for (const target of siblingTargets) {

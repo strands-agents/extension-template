@@ -26,7 +26,7 @@
 
 This template helps you build and publish custom components for [Strands Agents](https://github.com/strands-agents/harness-sdk/tree/main/strands-py). Whether you're creating a new tool, model provider, or storage backend, this directory gives you a starting point with the right structure and conventions.
 
-> This is the Python half of the [extension-template](../README.md) monorepo. For the TypeScript equivalent, see [`../typescript/`](../typescript/).
+> This is the Python part of the [extension-template](../README.md) monorepo. For the TypeScript and Rust equivalents, see [`../typescript/`](../typescript/) and [`../rust/`](../rust/).
 
 ## Getting started
 
