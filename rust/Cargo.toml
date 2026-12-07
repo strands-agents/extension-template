@@ -1,0 +1,20 @@
+[package]
+name = "strands-template"
+version = "0.1.0"
+description = "Your package description"
+authors = ["Your Name <your.email@example.com>"]
+license = "Apache-2.0"
+repository = "https://github.com/yourusername/strands-template"
+readme = "README.md"
+keywords = ["strands", "agents", "ai", "tool"]
+categories = ["api-bindings", "asynchronous"]
+edition = "2024"
+rust-version = "1.96"
+
+[dependencies]
+# Without default features so users of your crate pick the model providers they need.
+strands = { version = "0.1", default-features = false }
+futures = "0.3"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

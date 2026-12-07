@@ -87,6 +87,32 @@ updates:
           - 'patch'
       # Major production updates aren't matched by any group, so they get
       # individual PRs — gated by the 30-day semver-major cooldown above.
+  # Rust template. No lockfile is committed, so PRs only come from
+  # requirement bumps. strands is pre-1.0, where a "minor" bump (0.1 -> 0.2)
+  # is breaking, so it is kept out of the batch and arrives on its own.
+  - package-ecosystem: 'cargo'
+    directory: '/rust'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 100
+    labels:
+      - 'dependencies'
+      - 'rust'
+    commit-message:
+      prefix: 'ci(rust)'
+    cooldown:
+      default-days: 5
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        exclude-patterns:
+          - 'strands'
+        update-types:
+          - 'minor'
+          - 'patch'
   # GitHub Actions workflow pins. Low volume, so no grouping; the cooldown
   # still holds majors back for review before the bump PR opens.
   - package-ecosystem: 'github-actions'

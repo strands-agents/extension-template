@@ -248,7 +248,7 @@ def _strip_monorepo_from_readme() -> None:
                 skip_setup_section = False
                 out.append(line.replace("### 3. ", "### 2. ", 1))
             continue
-        if "This is the Python half of the" in line:
+        if "This is the Python part of the" in line:
             continue
         # The hoist puts the package at the repo root, so the python/ subdir
         # referenced in the clone instructions no longer exists.
@@ -511,17 +511,22 @@ def main() -> None:
                 os.remove(target)
             print(f"  ✓ Removed {target}")
 
-    # Optionally drop the sibling TypeScript half of the monorepo and hoist
+    # Optionally drop the sibling TypeScript and Rust templates of the monorepo and hoist
     # this package to the repo root so the generated repo looks like a normal
     # single-language project.
     print()
-    drop_sibling = get_input("Drop the TypeScript half and hoist this package to the repo root? (y/n)", "y")
+    drop_sibling = get_input(
+        "Drop the TypeScript and Rust templates and hoist this package to the repo root? (y/n)", "y"
+    )
     hoisted = False
     if drop_sibling.lower() == "y":
         sibling_targets = [
             "../typescript",
             "../.github/workflows/ci-typescript.yml",
             "../.github/workflows/publish-typescript.yml",
+            "../rust",
+            "../.github/workflows/ci-rust.yml",
+            "../.github/workflows/publish-rust.yml",
             "../README.md",
         ]
         for target in sibling_targets:
