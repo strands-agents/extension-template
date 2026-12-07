@@ -149,14 +149,19 @@ impl Prompter {
 
 /// Splits on `-`, `_`, spaces and camelCase boundaries, so `MyCo` and `my-co` agree.
 fn words(name: &str) -> Vec<String> {
+    let chars: Vec<char> = name.chars().collect();
     let mut spaced = String::new();
-    let mut previous = ' ';
-    for c in name.chars() {
-        if c.is_ascii_uppercase() && (previous.is_ascii_lowercase() || previous.is_ascii_digit()) {
+    for (i, &c) in chars.iter().enumerate() {
+        let previous = i.checked_sub(1).map(|j| chars[j]);
+        let next = chars.get(i + 1);
+        let after_word = previous.is_some_and(|p| p.is_ascii_lowercase() || p.is_ascii_digit());
+        // Ends an acronym: the `K` in `AWSKey`.
+        let ends_acronym = previous.is_some_and(|p| p.is_ascii_uppercase())
+            && next.is_some_and(char::is_ascii_lowercase);
+        if c.is_ascii_uppercase() && (after_word || ends_acronym) {
             spaced.push(' ');
         }
         spaced.push(c.to_ascii_lowercase());
-        previous = c;
     }
     spaced
         .split(['-', '_', ' '])

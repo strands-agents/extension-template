@@ -6,13 +6,13 @@
 //!
 //! ```no_run
 //! use strands::Agent;
-//! use strands::models::BaseModelConfig;
+//! use strands::models;
 //! use strands_template::{TemplateModel, TemplateModelConfig};
 //!
 //! # fn main() -> strands::Result<()> {
 //! let model = TemplateModel::new(TemplateModelConfig {
 //!     api_key: std::env::var("API_KEY").unwrap_or_default(),
-//!     base: BaseModelConfig::builder().model_id("my-model").build(),
+//!     base: models::BaseModelConfig::builder().model_id("my-model").build(),
 //! });
 //! let agent = Agent::builder().model(model).build()?;
 //! # Ok(())
@@ -23,7 +23,7 @@ use std::fmt;
 use std::sync::{PoisonError, RwLock};
 
 use strands::models::streaming::ModelStreamEvent;
-use strands::models::{BaseModelConfig, BoxStream, Model, ModelRequest};
+use strands::models::{self, BoxStream, Model, ModelRequest};
 use strands::{Error, Result};
 
 /// Configuration for [`TemplateModel`].
@@ -32,7 +32,7 @@ pub struct TemplateModelConfig {
     /// API key for the upstream provider.
     pub api_key: String,
     /// Model id, token limits and sampling settings shared by every provider.
-    pub base: BaseModelConfig,
+    pub base: models::BaseModelConfig,
 }
 
 impl fmt::Debug for TemplateModelConfig {
@@ -47,7 +47,7 @@ impl fmt::Debug for TemplateModelConfig {
 /// A model provider for your LLM API.
 pub struct TemplateModel {
     api_key: String,
-    config: RwLock<BaseModelConfig>,
+    config: RwLock<models::BaseModelConfig>,
 }
 
 impl TemplateModel {
@@ -89,14 +89,14 @@ impl Model for TemplateModel {
         ))]))
     }
 
-    fn get_config(&self) -> BaseModelConfig {
+    fn get_config(&self) -> models::BaseModelConfig {
         self.config
             .read()
             .unwrap_or_else(PoisonError::into_inner)
             .clone()
     }
 
-    fn update_config(&self, config: BaseModelConfig) -> Result<()> {
+    fn update_config(&self, config: models::BaseModelConfig) -> Result<()> {
         self.config
             .write()
             .unwrap_or_else(PoisonError::into_inner)
